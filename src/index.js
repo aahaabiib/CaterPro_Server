@@ -37,6 +37,8 @@ app.post(
 
 app.use(express.json({ limit: "2mb" }));
 
+app.get("/", (_req, res) => res.json({ name: "CaterPro API", status: "ok" }));
+
 // lazy DB connection (works for long-running servers and serverless platforms)
 app.use(async (_req, _res, next) => {
   try {
@@ -47,7 +49,6 @@ app.use(async (_req, _res, next) => {
   }
 });
 
-app.get("/", (_req, res) => res.json({ name: "CaterPro API", status: "ok" }));
 app.use("/api", routes);
 app.use(notFound);
 app.use(errorHandler);
