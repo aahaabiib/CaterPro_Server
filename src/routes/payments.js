@@ -16,6 +16,9 @@ import { notify } from "../utils/notify.js";
 
 const router = Router();
 
+// BDT by default. If your Stripe account rejects BDT, set STRIPE_CURRENCY=usd
+const CURRENCY = (process.env.STRIPE_CURRENCY || "bdt").toLowerCase();
+
 let stripeClient;
 const stripe = () => {
   if (!stripeClient) {
@@ -45,7 +48,7 @@ async function settleSession(session) {
     return txn; // not paid (yet) -> do NOT change anything
   }
   // amount returned by Stripe must match what WE stored (stripe uses smallest unit)
-  if (session.amount_total !== Math.round(txn.amount * 100) || session.currency !== "bdt") {
+  if (session.amount_total !== Math.round(txn.amount * 100) || session.currency !== CURRENCY) {
     await col("transactions").updateOne({ transactionId }, { $set: { status: P.FAILED, failureReason: "Amount mismatch" } });
     throw new HttpError(400, "Payment amount mismatch");
   }
@@ -125,7 +128,7 @@ router.post(
         {
           quantity: 1,
           price_data: {
-            currency: "bdt",
+            currency: CURRENCY,
             unit_amount: Math.round(amount * 100),
             product_data: {
               name: `${booking.packageSnapshot.name} — ${booking.guestCount} guests`,
@@ -149,7 +152,7 @@ router.post(
       managerId: booking.managerId,
       managerName: booking.managerName,
       amount,
-      currency: "BDT",
+      currency: CURRENCY.toUpperCase(),
       status: P.PENDING,
       paymentMethod: "Card (Stripe)",
       stripeSessionId: session.id,
