@@ -120,9 +120,10 @@ router.post(
     const amount = booking.totalAmount;
     const transactionId = generateTransactionId();
 
-    const session = await stripe().checkout.sessions.create({
+    let session;
+    try {
+      session = await stripe().checkout.sessions.create({
       mode: "payment",
-      payment_method_types: ["card"],
       customer_email: req.user.email,
       line_items: [
         {
@@ -141,6 +142,10 @@ router.post(
       success_url: `${clientUrl()}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${clientUrl()}/dashboard/customer/bookings/${booking._id}?payment=cancelled`,
     });
+    } catch (e) {
+      console.error("Stripe checkout error:", e.message);
+      throw new HttpError(502, `Stripe error: ${e.message}`);
+    }
 
     await col("transactions").insertOne({
       transactionId,
