@@ -23,6 +23,7 @@ export const col = (name) => getDB().collection(name);
 
 async function ensureIndexes(database) {
   await Promise.all([
+    database.collection("imageLimits").createIndex({expiresAt: 1}, {expireAfterSeconds: 0}),
     database.collection("packages").createIndex({ name: "text" }),
     database.collection("packages").createIndex({ managerId: 1 }),
     database.collection("packages").createIndex({ category: 1, pricePerPerson: 1 }),

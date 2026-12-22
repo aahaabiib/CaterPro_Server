@@ -1,3 +1,5 @@
+import wishlist from "./wishlist.js";
+import upload from "./upload.js";
 import { Router } from "express";
 import categories from "./categories.js";
 import packages from "./packages.js";
@@ -21,5 +23,7 @@ router.use("/users", users);
 router.use("/reviews", reviews);
 router.use("/notifications", notifications);
 router.use("/ai", ai);
+router.use("/wishlist",wishlist);
+router.use("/upload", upload);
 
 export default router;
