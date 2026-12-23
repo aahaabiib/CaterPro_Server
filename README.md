@@ -2,8 +2,8 @@
 
 REST API for the CaterPro catering platform.
 
-**Live API URL:** https://YOUR-SERVER-URL.vercel.app  
-**Client:** see the `client/` folder / your client repo link
+**Live API URL:** https://caterproserver.vercel.app/  
+**Client:** see the https://github.com/aahaabiib/CaterPro_Client.git folder / your client repo link
 
 ## Purpose
 
@@ -25,15 +25,6 @@ Secure backend that owns all business rules: price/total calculation, role-based
 
 `express`, `cors`, `helmet`, `morgan`, `dotenv`, `mongodb`, `jose`, `stripe`, `@google/generative-ai`, `zod`, `nodemon` (dev)
 
-## Getting Started
-
-```bash
-npm install
-cp .env.example .env     # fill in the values
-npm run dev              # http://localhost:5000
-npm run seed             # categories (+ demo packages if a manager exists)
-npm run make-admin -- you@example.com
-```
 
 ## API Overview
 
@@ -45,4 +36,4 @@ npm run make-admin -- you@example.com
 | Admin | `/api/categories` (CRUD), `/api/users/admin/*`, `GET /api/bookings/admin/all`, `GET /api/payments/admin` |
 | Analytics | `GET /api/analytics/{customer,manager,admin}` |
 
-All secrets (MongoDB, Stripe, Gemini) are read from environment variables — see `.env.example`.
+
